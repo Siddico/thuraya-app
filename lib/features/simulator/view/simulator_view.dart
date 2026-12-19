@@ -4,8 +4,10 @@ import 'package:provider/provider.dart';
 
 import '../../../core/sky_strings.dart';
 import '../../../core/theme/sky_colors.dart';
+import '../../../core/theme/sky_highlight.dart';
 import '../../../core/theme/sky_layout.dart';
 import '../../../core/theme/sky_typography.dart';
+import '../../../widgets/highlight_text.dart';
 import '../../../widgets/object_chip.dart';
 import '../../../widgets/page_scroll_view.dart';
 import '../model/device_location.dart';
@@ -168,11 +170,16 @@ class _SimulatorViewState extends State<SimulatorView>
                 const SizedBox(height: 8),
                 // `.status` on the site: the pointing status, plain left
                 // aligned 14px text with no frame. Location problems are not
-                // reported here; they open as a card over the page.
+                // reported here; they open as a card over the page. The
+                // client asked for this line to carry the highlighter stroke
+                // from their marked page.
                 ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 20),
-                  child: Text(
-                    viewModel.status,
+                  child: HighlightText(
+                    text: viewModel.status,
+                    color: SkyHighlight.status,
+                    enabled:
+                        Theme.of(context).brightness == Brightness.light,
                     style: SkyTypography.sans(
                       fontSize: SkyLayout.statusFontSize,
                       height: SkyTypography.bodyHeight,

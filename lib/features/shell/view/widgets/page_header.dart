@@ -33,9 +33,12 @@ class PageHeader extends StatelessWidget {
               children: <Widget>[
                 // The title is the one place the app leaves the site's
                 // hand-written heading: the name alone, set in the body
-                // family at its boldest weight.
-                Text(
-                  SkyStrings.appTitle,
+                // family at its boldest weight. The client asked for it to
+                // carry the highlighter stroke from their marked page.
+                HighlightText(
+                  text: SkyStrings.appTitle,
+                  color: SkyHighlight.title,
+                  enabled: Theme.of(context).brightness == Brightness.light,
                   style: SkyTypography.sans(
                     fontSize: titleSize,
                     height: 1.15,
@@ -48,12 +51,8 @@ class PageHeader extends StatelessWidget {
                   constraints: const BoxConstraints(
                     maxWidth: SkyLayout.descriptionMaxWidth,
                   ),
-                  // The client asked for the description to read as marked
-                  // with the same pen as the rest of the page.
-                  child: HighlightText(
-                    text: SkyStrings.appDescription,
-                    color: SkyHighlight.fill,
-                    enabled: Theme.of(context).brightness == Brightness.light,
+                  child: Text(
+                    SkyStrings.appDescription,
                     style: SkyTypography.sans(
                       fontSize: SkyTypography.bodySize,
                       height: SkyTypography.bodyHeight,

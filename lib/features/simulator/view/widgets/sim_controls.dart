@@ -116,11 +116,7 @@ class SimControls extends StatelessWidget {
             ),
           ],
         ),
-        SkyChip(
-          label: SkyStrings.useMyLocation,
-          highlightLabel: true,
-          onTap: onUseMyLocation,
-        ),
+        SkyChip(label: SkyStrings.useMyLocation, onTap: onUseMyLocation),
       ],
     );
   }
