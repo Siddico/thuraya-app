@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skykid_app/data/models/sky_object.dart';
-import 'package:skykid_app/data/models/skykid_content.dart';
-import 'package:skykid_app/data/repositories/skykid_repository.dart';
-import 'package:skykid_app/features/simulator/model/astronomy.dart';
+import 'package:thuraya_app/data/models/sky_object.dart';
+import 'package:thuraya_app/data/models/thuraya_content.dart';
+import 'package:thuraya_app/data/repositories/thuraya_repository.dart';
+import 'package:thuraya_app/features/simulator/model/astronomy.dart';
 
 /// The Moon's position, checked against an independent ephemeris.
 ///
@@ -77,7 +77,7 @@ void main() {
   });
 
   test('the Moon is the first object, and the simulator routes it', () async {
-    final SkykidContent content = await const SkykidRepository().loadContent();
+    final ThurayaContent content = await const ThurayaRepository().loadContent();
     final SkyObject moon = content.skyObjects.first;
     expect(moon.name, 'Moon');
     expect(moon.isMoon, isTrue);

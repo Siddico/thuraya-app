@@ -4,13 +4,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skykid_app/app.dart';
-import 'package:skykid_app/core/sky_strings.dart';
-import 'package:skykid_app/data/models/skykid_content.dart';
-import 'package:skykid_app/data/repositories/skykid_repository.dart';
-import 'package:skykid_app/features/shell/view/home_shell.dart';
-import 'package:skykid_app/features/simulator/model/device_location.dart';
-import 'package:skykid_app/features/simulator/view/widgets/location_dialog.dart';
+import 'package:thuraya_app/app.dart';
+import 'package:thuraya_app/core/sky_strings.dart';
+import 'package:thuraya_app/data/models/thuraya_content.dart';
+import 'package:thuraya_app/data/repositories/thuraya_repository.dart';
+import 'package:thuraya_app/features/shell/view/home_shell.dart';
+import 'package:thuraya_app/features/simulator/model/device_location.dart';
+import 'package:thuraya_app/features/simulator/view/widgets/location_dialog.dart';
 
 /// Stands in for the platform so the location path runs end to end without a
 /// device: the same code the app runs, against scripted answers.
@@ -93,13 +93,13 @@ Position _position(double latitude, double longitude) => Position(
   speedAccuracy: 0,
 );
 
-class _PreloadedRepository extends SkykidRepository {
+class _PreloadedRepository extends ThurayaRepository {
   const _PreloadedRepository(this.content);
 
-  final SkykidContent content;
+  final ThurayaContent content;
 
   @override
-  Future<SkykidContent> loadContent() async => content;
+  Future<ThurayaContent> loadContent() async => content;
 }
 
 Future<void> _loadFonts() async {
@@ -124,11 +124,11 @@ Future<void> _loadFonts() async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late GeolocatorPlatform original;
-  late SkykidContent content;
+  late ThurayaContent content;
 
   setUpAll(() async {
     await _loadFonts();
-    content = await const SkykidRepository().loadContent();
+    content = await const ThurayaRepository().loadContent();
   });
 
   setUp(() {
@@ -237,7 +237,7 @@ void main() {
       tester.view.physicalSize = const Size(430, 932);
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        SkykidApp(
+        ThurayaApp(
               repository: _PreloadedRepository(content),
           clockStart: DateTime.utc(2026, 12, 18, 20),
         ),

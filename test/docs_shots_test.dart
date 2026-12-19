@@ -8,10 +8,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skykid_app/app.dart';
-import 'package:skykid_app/data/models/skykid_content.dart';
-import 'package:skykid_app/data/repositories/skykid_repository.dart';
-import 'package:skykid_app/features/simulator/model/sensor_pointing.dart';
+import 'package:thuraya_app/app.dart';
+import 'package:thuraya_app/data/models/thuraya_content.dart';
+import 'package:thuraya_app/data/repositories/thuraya_repository.dart';
+import 'package:thuraya_app/features/simulator/model/sensor_pointing.dart';
 
 /// Regenerates the README screenshots and the hero frames in `docs/`.
 /// Run with `flutter test test/docs_shots_test.dart`; tagged `golden` so CI
@@ -60,21 +60,21 @@ Future<void> _settleImages(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 20));
 }
 
-class _PreloadedRepository extends SkykidRepository {
+class _PreloadedRepository extends ThurayaRepository {
   const _PreloadedRepository(this.content);
 
-  final SkykidContent content;
+  final ThurayaContent content;
 
   @override
-  Future<SkykidContent> loadContent() async => content;
+  Future<ThurayaContent> loadContent() async => content;
 }
 
 void main() {
-  late SkykidContent content;
+  late ThurayaContent content;
 
   setUpAll(() async {
     await _loadFonts();
-    content = await const SkykidRepository().loadContent();
+    content = await const ThurayaRepository().loadContent();
   });
 
   Future<void> boot(WidgetTester tester, Size size) async {
@@ -89,7 +89,7 @@ void main() {
     await tester.pumpWidget(
       RepaintBoundary(
         key: kShotRoot,
-        child: SkykidApp(
+        child: ThurayaApp(
               repository: _PreloadedRepository(content),
           clockStart: DateTime.utc(2026, 12, 18, 20),
         ),
@@ -161,7 +161,7 @@ void main() {
       await tester.pumpWidget(
         RepaintBoundary(
           key: kShotRoot,
-          child: SkykidApp(
+          child: ThurayaApp(
                   repository: _PreloadedRepository(content),
             clockStart: DateTime.utc(2026, 12, 18, 20),
           ),

@@ -5,15 +5,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:skykid_app/app.dart';
-import 'package:skykid_app/core/sky_strings.dart';
-import 'package:skykid_app/features/shell/view/home_shell.dart';
-import 'package:skykid_app/features/simulator/view/simulator_view.dart';
-import 'package:skykid_app/features/simulator/viewmodel/simulator_viewmodel.dart';
-import 'package:skykid_app/features/simulator/view/widgets/stage_view.dart';
-import 'package:skykid_app/features/simulator/view/widgets/sim_controls.dart';
-import 'package:skykid_app/widgets/object_chip.dart';
-import 'package:skykid_app/widgets/sky_chip.dart';
+import 'package:thuraya_app/app.dart';
+import 'package:thuraya_app/core/sky_strings.dart';
+import 'package:thuraya_app/features/shell/view/home_shell.dart';
+import 'package:thuraya_app/features/simulator/view/simulator_view.dart';
+import 'package:thuraya_app/features/simulator/viewmodel/simulator_viewmodel.dart';
+import 'package:thuraya_app/features/simulator/view/widgets/stage_view.dart';
+import 'package:thuraya_app/features/simulator/view/widgets/sim_controls.dart';
+import 'package:thuraya_app/widgets/object_chip.dart';
+import 'package:thuraya_app/widgets/sky_chip.dart';
 
 Future<void> _loadFonts() async {
   const Map<String, List<String>> families = <String, List<String>>{
@@ -47,7 +47,7 @@ void main() {
     tester.view.physicalSize = const Size(576, 1280);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      SkykidApp(clockStart: DateTime.utc(2026, 12, 18, 20)),
+      ThurayaApp(clockStart: DateTime.utc(2026, 12, 18, 20)),
     );
     for (int i = 0; i < 40 && find.byType(HomeShell).evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 20));

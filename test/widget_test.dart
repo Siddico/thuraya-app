@@ -4,7 +4,7 @@ library;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skykid_app/app.dart';
+import 'package:thuraya_app/app.dart';
 
 /// Loads the bundled families so goldens use the real typefaces.
 Future<void> _loadFonts() async {
@@ -48,7 +48,7 @@ void main() {
     for (final Size size in sizes) {
       tester.view.physicalSize = size;
       await tester.pumpWidget(
-        SkykidApp(
+        ThurayaApp(
               clockStart: DateTime.utc(2026, 12, 18, 20),
         ),
       );
@@ -61,7 +61,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
 
       await expectLater(
-        find.byType(SkykidApp),
+        find.byType(ThurayaApp),
         matchesGoldenFile(
           'goldens/simulator_${size.width.toInt()}x${size.height.toInt()}.png',
         ),

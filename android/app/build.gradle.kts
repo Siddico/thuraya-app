@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.skykid.app"
+    namespace = "com.thuraya.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.skykid.app"
+        applicationId = "com.thuraya.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         // Flutter 3.50 ships an engine that requires API 24; 21 is no longer

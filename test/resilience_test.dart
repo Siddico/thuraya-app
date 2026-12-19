@@ -1,16 +1,16 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skykid_app/app.dart';
-import 'package:skykid_app/data/models/skykid_content.dart';
-import 'package:skykid_app/data/repositories/skykid_repository.dart';
-import 'package:skykid_app/features/simulator/view/simulator_view.dart';
+import 'package:thuraya_app/app.dart';
+import 'package:thuraya_app/data/models/thuraya_content.dart';
+import 'package:thuraya_app/data/repositories/thuraya_repository.dart';
+import 'package:thuraya_app/features/simulator/view/simulator_view.dart';
 
-class _Repo extends SkykidRepository {
+class _Repo extends ThurayaRepository {
   const _Repo(this.content);
-  final SkykidContent content;
+  final ThurayaContent content;
   @override
-  Future<SkykidContent> loadContent() async => content;
+  Future<ThurayaContent> loadContent() async => content;
 }
 
 Future<void> _loadFonts() async {
@@ -34,11 +34,11 @@ Future<void> _loadFonts() async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  late SkykidContent content;
+  late ThurayaContent content;
 
   setUpAll(() async {
     await _loadFonts();
-    content = await const SkykidRepository().loadContent();
+    content = await const ThurayaRepository().loadContent();
   });
 
   Future<void> pumpAt(
@@ -56,7 +56,7 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     await tester.pumpWidget(
-      SkykidApp(
+      ThurayaApp(
           repository: _Repo(content),
         clockStart: DateTime.fromMillisecondsSinceEpoch(
           1766053200000,

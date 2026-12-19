@@ -4,9 +4,9 @@ library;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skykid_app/app.dart';
-import 'package:skykid_app/data/models/skykid_content.dart';
-import 'package:skykid_app/data/repositories/skykid_repository.dart';
+import 'package:thuraya_app/app.dart';
+import 'package:thuraya_app/data/models/thuraya_content.dart';
+import 'package:thuraya_app/data/repositories/thuraya_repository.dart';
 
 Future<void> _loadFonts() async {
   const Map<String, List<String>> families = <String, List<String>>{
@@ -30,21 +30,21 @@ Future<void> _loadFonts() async {
 // The bundled content is read once, outside the per-test fake clock: reading
 // assets from disk needs real I/O, which a second test in the same file would
 // otherwise wait on forever.
-class _PreloadedRepository extends SkykidRepository {
+class _PreloadedRepository extends ThurayaRepository {
   const _PreloadedRepository(this.content);
 
-  final SkykidContent content;
+  final ThurayaContent content;
 
   @override
-  Future<SkykidContent> loadContent() async => content;
+  Future<ThurayaContent> loadContent() async => content;
 }
 
 void main() {
-  late SkykidContent content;
+  late ThurayaContent content;
 
   setUpAll(() async {
     await _loadFonts();
-    content = await const SkykidRepository().loadContent();
+    content = await const ThurayaRepository().loadContent();
   });
 
   for (final String theme in <String>['dark', 'light', 'initial', 'saturngo']) {
@@ -54,7 +54,7 @@ void main() {
       addTearDown(tester.view.reset);
 
       await tester.pumpWidget(
-        SkykidApp(
+        ThurayaApp(
               repository: _PreloadedRepository(content),
           clockStart: DateTime.utc(2026, 12, 18, 20),
           themeMode: theme == 'dark' ? ThemeMode.dark : ThemeMode.light,
@@ -88,7 +88,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 16));
       }
       await expectLater(
-        find.byType(SkykidApp),
+        find.byType(ThurayaApp),
         matchesGoldenFile('shots/app_360_$theme.png'),
       );
       await tester.pumpWidget(const SizedBox());

@@ -52,17 +52,17 @@ jobs:
         run: |
           version=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)
           cd build/app/outputs/flutter-apk
-          mv app-arm64-v8a-release.apk   "skykid-$version-arm64-v8a.apk"
-          mv app-armeabi-v7a-release.apk "skykid-$version-armeabi-v7a.apk"
-          mv app-x86_64-release.apk      "skykid-$version-x86_64.apk"
-          mv app-release.apk             "skykid-$version-universal.apk"
-          sha256sum skykid-*.apk | tee SHA256SUMS.txt
+          mv app-arm64-v8a-release.apk   "thuraya-$version-arm64-v8a.apk"
+          mv app-armeabi-v7a-release.apk "thuraya-$version-armeabi-v7a.apk"
+          mv app-x86_64-release.apk      "thuraya-$version-x86_64.apk"
+          mv app-release.apk             "thuraya-$version-universal.apk"
+          sha256sum thuraya-*.apk | tee SHA256SUMS.txt
           ls -l
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: skykid-apk
+          name: thuraya-apk
           path: |
             build/app/outputs/flutter-apk/*.apk
             build/app/outputs/flutter-apk/SHA256SUMS.txt

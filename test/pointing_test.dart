@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skykid_app/features/simulator/model/pointing.dart';
+import 'package:thuraya_app/features/simulator/model/pointing.dart';
 
 /// Device frame: x right, y up the screen, z out of the screen. The aim axis is
 /// -z (out of the back of the phone).

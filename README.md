@@ -2,14 +2,13 @@
 
 A native Flutter companion app for **Thuraya** (ثريا), the smart motorized
 alt-azimuth telescope: a two-axis mount on a tripod, driven by two geared
-stepper motors and an ESP32. The app reproduces the Skykid project site
-(<https://skykid-rho.vercel.app/>) as native Flutter widgets and keeps the
+stepper motors and an ESP32. The app reproduces the Thuraya project site
+(<https://thurayasimulatur.vercel.app/>) as native Flutter widgets and keeps the
 interactive pointing simulator working.
 
 Thuraya is the Arabic name for the Pleiades, the star cluster the icon shows.
-The display name is Thuraya everywhere people see it (launcher, header); the
-Dart package, the Android application id (`com.skykid.app`) and this repository
-keep the Skykid name so existing installs and links keep working.
+The name is Thuraya everywhere: the launcher, the header, the Dart package
+(`thuraya_app`) and the Android application id (`com.thuraya.app`).
 
 | | |
 | --- | --- |
@@ -78,9 +77,9 @@ lib/
 │       ├── sky_layout.dart       # spacing, radii and breakpoints from the CSS
 │       └── sky_typography.dart   # Patrick Hand / IBM Plex Sans / IBM Plex Mono
 ├── data/
-│   ├── models/                   # SkyObject, SkykidContent
+│   ├── models/                   # SkyObject, ThurayaContent
 │   └── repositories/
-│       └── skykid_repository.dart# reads the bundled JSON, one seam for a future API
+│       └── thuraya_repository.dart# reads the bundled JSON, one seam for a future API
 ├── features/
 │   ├── shell/                    # the page frame: header + simulator
 │   └── simulator/
@@ -100,7 +99,7 @@ assets/
 **MVVM with `provider`.** The screen has a view model that owns its state and
 logic; the views only read from it and forward gestures.
 
-* **Model** — immutable data classes plus `SkykidRepository`, which reads
+* **Model** — immutable data classes plus `ThurayaRepository`, which reads
   `assets/data/*.json`. Swapping the repository for an HTTP client is the only
   change needed to load the content from a server later.
 * **ViewModel** — `SimulatorViewModel`: connection, target, pointing loop,
@@ -179,14 +178,14 @@ only holds the four icons the app uses.
 
 CI (`.github/workflows/android.yml`) builds four APKs on every push to `main`
 and on every pull request, and uploads them as one artifact named
-`skykid-apk`:
+`thuraya-apk`:
 
 | File | ABIs inside | Installs on |
 | --- | --- | --- |
 | `app-arm64-v8a-release.apk` | arm64-v8a | nearly every phone from 2017 on |
 | `app-armeabi-v7a-release.apk` | armeabi-v7a | older 32-bit ARM phones |
 | `app-x86_64-release.apk` | x86_64 | emulators and x86 tablets |
-| `skykid-universal-release.apk` | all three | any device, when you are not sure which file to pick |
+| `thuraya-universal-release.apk` | all three | any device, when you are not sure which file to pick |
 
 The universal APK comes from the same command without `--split-per-abi`, so it
 carries all three native libraries and is the largest of the four. To build it
@@ -248,7 +247,7 @@ The bundled Flutter assets come to about 290 KB: the bundled typefaces
 Material icon font adds 1.6 MB before `--tree-shake-icons` cuts it down to the
 handful of icons the app actually draws.
 
-Android configuration: `applicationId com.skykid.app`, `minSdk 24`,
+Android configuration: `applicationId com.thuraya.app`, `minSdk 24`,
 `targetSdk 34`, `INTERNET` plus coarse/fine location (the "Use my location"
 chip), and no video or media permission. The release build is signed with the debug key — add a keystore before
 publishing.

@@ -19,7 +19,7 @@ class GeoPoint {
 }
 
 /// Low-precision orbital elements, ported one-for-one from the simulator that
-/// runs on the Skykid site. Accuracy is about one degree.
+/// runs on the Thuraya site. Accuracy is about one degree.
 class _Elements {
   const _Elements({
     required this.n0,

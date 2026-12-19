@@ -3,8 +3,6 @@
 /// The copy is taken verbatim from the project site. Two runtime messages are
 /// adapted for a native client: the browser-only wording ("in this browser")
 /// becomes "on this device".
-///
-/// The app is called Thuraya; the site and the repository keep the Skykid name.
 abstract final class SkyStrings {
   /// The name on the launcher.
   static const String brandName = 'Thuraya';

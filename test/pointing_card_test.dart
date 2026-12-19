@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skykid_app/core/sky_strings.dart';
-import 'package:skykid_app/features/simulator/model/sensor_pointing.dart';
-import 'package:skykid_app/features/simulator/view/widgets/pointing_card.dart';
+import 'package:thuraya_app/core/sky_strings.dart';
+import 'package:thuraya_app/features/simulator/model/sensor_pointing.dart';
+import 'package:thuraya_app/features/simulator/view/widgets/pointing_card.dart';
 
 /// The card is the only place the sensor reading reaches the screen, so these
 /// tests feed it streams the way a phone would.

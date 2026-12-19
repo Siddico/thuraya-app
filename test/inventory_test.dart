@@ -4,13 +4,13 @@ library;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skykid_app/app.dart';
-import 'package:skykid_app/features/shell/view/home_shell.dart';
-import 'package:skykid_app/widgets/compact_dropdown.dart';
-import 'package:skykid_app/widgets/compact_number_field.dart';
-import 'package:skykid_app/widgets/object_chip.dart';
-import 'package:skykid_app/widgets/sky_checkbox.dart';
-import 'package:skykid_app/widgets/sky_chip.dart';
+import 'package:thuraya_app/app.dart';
+import 'package:thuraya_app/features/shell/view/home_shell.dart';
+import 'package:thuraya_app/widgets/compact_dropdown.dart';
+import 'package:thuraya_app/widgets/compact_number_field.dart';
+import 'package:thuraya_app/widgets/object_chip.dart';
+import 'package:thuraya_app/widgets/sky_checkbox.dart';
+import 'package:thuraya_app/widgets/sky_chip.dart';
 
 Future<void> _loadFonts() async {
   const Map<String, List<String>> families = <String, List<String>>{
@@ -50,7 +50,7 @@ void main() {
     tester.view.physicalSize = const Size(780, 1688);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      SkykidApp(clockStart: DateTime.utc(2026, 12, 18, 20)),
+      ThurayaApp(clockStart: DateTime.utc(2026, 12, 18, 20)),
     );
     for (int i = 0; i < 60 && find.byType(HomeShell).evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 20));

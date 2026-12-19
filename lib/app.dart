@@ -4,23 +4,23 @@ import 'package:provider/provider.dart';
 import 'core/sky_strings.dart';
 import 'core/theme/sky_colors.dart';
 import 'core/theme/sky_theme.dart';
-import 'data/models/skykid_content.dart';
-import 'data/repositories/skykid_repository.dart';
+import 'data/models/thuraya_content.dart';
+import 'data/repositories/thuraya_repository.dart';
 import 'features/shell/view/home_shell.dart';
 import 'features/simulator/model/device_location.dart';
 import 'features/simulator/viewmodel/simulator_viewmodel.dart';
 
 /// Root widget. Owns the repository and the appearance the app opens in.
-class SkykidApp extends StatelessWidget {
-  const SkykidApp({
+class ThurayaApp extends StatelessWidget {
+  const ThurayaApp({
     super.key,
-    this.repository = const SkykidRepository(),
+    this.repository = const ThurayaRepository(),
     this.clockStart,
     this.frozenClock = false,
     this.themeMode = ThemeMode.light,
   });
 
-  final SkykidRepository repository;
+  final ThurayaRepository repository;
 
   /// Fixes the simulator clock; used by tests so goldens are deterministic.
   final DateTime? clockStart;
@@ -62,7 +62,7 @@ class _ContentGate extends StatefulWidget {
     this.frozenClock = false,
   });
 
-  final SkykidRepository repository;
+  final ThurayaRepository repository;
   final DateTime? clockStart;
   final bool frozenClock;
 
@@ -71,14 +71,14 @@ class _ContentGate extends StatefulWidget {
 }
 
 class _ContentGateState extends State<_ContentGate> {
-  late final Future<SkykidContent> _content = widget.repository.loadContent();
+  late final Future<ThurayaContent> _content = widget.repository.loadContent();
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<SkykidContent>(
+    return FutureBuilder<ThurayaContent>(
       future: _content,
-      builder: (BuildContext context, AsyncSnapshot<SkykidContent> snapshot) {
-        final SkykidContent? content = snapshot.data;
+      builder: (BuildContext context, AsyncSnapshot<ThurayaContent> snapshot) {
+        final ThurayaContent? content = snapshot.data;
         if (content == null) {
           return ColoredBox(
             color: context.sky.bg,

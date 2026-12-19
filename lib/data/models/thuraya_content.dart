@@ -4,8 +4,8 @@ import 'sky_object.dart';
 
 /// Immutable snapshot of the bundled content, loaded once at start-up.
 @immutable
-class SkykidContent {
-  const SkykidContent({required this.skyObjects});
+class ThurayaContent {
+  const ThurayaContent({required this.skyObjects});
 
   final List<SkyObject> skyObjects;
 }

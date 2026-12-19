@@ -1,5 +1,5 @@
-name: skykid_app
-description: "Thuraya – a native Flutter companion app for the Skykid smart motorized telescope."
+name: thuraya_app
+description: "Thuraya – a native Flutter companion app for the smart motorized telescope."
 publish_to: 'none'
 version: 1.0.0+1
 

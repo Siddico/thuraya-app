@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skykid_app/core/sky_strings.dart';
+import 'package:thuraya_app/core/sky_strings.dart';
 
 /// The identity: the name, and the icon the app ships.
 ///

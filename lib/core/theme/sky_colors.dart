@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The seven CSS custom properties of the Skykid site, plus the stage canvas
+/// The seven CSS custom properties of the Thuraya site, plus the stage canvas
 /// colour that the original page keeps constant in both themes.
 @immutable
 class SkyColors extends ThemeExtension<SkyColors> {

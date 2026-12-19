@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skykid_app/features/simulator/model/magnetic_declination.dart';
+import 'package:thuraya_app/features/simulator/model/magnetic_declination.dart';
 
 /// Reference declinations from the NOAA World Magnetic Model 2025 (pygeomag
 /// 1.1.0 with the official WMM_2025.COF coefficient file, altitude 0 km).

@@ -1,20 +1,20 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skykid_app/app.dart';
-import 'package:skykid_app/core/sky_strings.dart';
-import 'package:skykid_app/data/models/skykid_content.dart';
-import 'package:skykid_app/data/repositories/skykid_repository.dart';
-import 'package:skykid_app/features/shell/view/home_shell.dart';
-import 'package:skykid_app/widgets/object_chip.dart';
-import 'package:skykid_app/widgets/sky_chip.dart';
+import 'package:thuraya_app/app.dart';
+import 'package:thuraya_app/core/sky_strings.dart';
+import 'package:thuraya_app/data/models/thuraya_content.dart';
+import 'package:thuraya_app/data/repositories/thuraya_repository.dart';
+import 'package:thuraya_app/features/shell/view/home_shell.dart';
+import 'package:thuraya_app/widgets/object_chip.dart';
+import 'package:thuraya_app/widgets/sky_chip.dart';
 
-class _PreloadedRepository extends SkykidRepository {
+class _PreloadedRepository extends ThurayaRepository {
   const _PreloadedRepository(this.content);
 
-  final SkykidContent content;
+  final ThurayaContent content;
 
   @override
-  Future<SkykidContent> loadContent() async => content;
+  Future<ThurayaContent> loadContent() async => content;
 }
 
 Future<void> _loadFonts() async {
@@ -38,11 +38,11 @@ Future<void> _loadFonts() async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  late SkykidContent content;
+  late ThurayaContent content;
 
   setUpAll(() async {
     await _loadFonts();
-    content = await const SkykidRepository().loadContent();
+    content = await const ThurayaRepository().loadContent();
   });
 
   Future<void> boot(WidgetTester tester) async {
@@ -50,7 +50,7 @@ void main() {
     tester.view.physicalSize = const Size(780, 1688);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      SkykidApp(
+      ThurayaApp(
           repository: _PreloadedRepository(content),
         clockStart: DateTime.utc(2026, 12, 18, 20),
         frozenClock: true,
