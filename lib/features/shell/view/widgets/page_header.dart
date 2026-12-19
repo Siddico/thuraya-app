@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/sky_strings.dart';
 import '../../../../core/theme/sky_colors.dart';
+import '../../../../core/theme/sky_highlight.dart';
 import '../../../../core/theme/sky_layout.dart';
 import '../../../../core/theme/sky_typography.dart';
+import '../../../../widgets/highlight_text.dart';
 
 /// `header` block: the site title, its description and the appearance toggle.
 class PageHeader extends StatelessWidget {
@@ -46,8 +48,12 @@ class PageHeader extends StatelessWidget {
                   constraints: const BoxConstraints(
                     maxWidth: SkyLayout.descriptionMaxWidth,
                   ),
-                  child: Text(
-                    SkyStrings.appDescription,
+                  // The client asked for the description to read as marked
+                  // with the same pen as the rest of the page.
+                  child: HighlightText(
+                    text: SkyStrings.appDescription,
+                    color: SkyHighlight.fill,
+                    enabled: Theme.of(context).brightness == Brightness.light,
                     style: SkyTypography.sans(
                       fontSize: SkyTypography.bodySize,
                       height: SkyTypography.bodyHeight,

@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/sky_colors.dart';
+import '../core/theme/sky_highlight.dart';
 import '../core/theme/sky_layout.dart';
 import '../core/theme/sky_typography.dart';
+import 'highlight_text.dart';
 
 /// `.chip` from the site: a pill with a 1.5px ink border.
 ///
@@ -15,12 +17,17 @@ class SkyChip extends StatelessWidget {
     this.onTap,
     this.active = false,
     this.enabled = true,
+    this.highlightLabel = false,
   });
 
   final String label;
   final VoidCallback? onTap;
   final bool active;
   final bool enabled;
+
+  /// Marks the label with the client's highlighter stroke. Off by default so
+  /// the chips that are not meant to read as marked stay exactly as they are.
+  final bool highlightLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -42,14 +49,25 @@ class SkyChip extends StatelessWidget {
             ),
             borderRadius: BorderRadius.circular(SkyLayout.chipRadius),
           ),
-          child: Text(
-            label,
-            style: SkyTypography.sans(
-              fontSize: 12,
-              height: SkyTypography.bodyHeight,
-              color: active ? Colors.white : sky.ink,
-            ),
-          ),
+          child: highlightLabel
+              ? HighlightText(
+                  text: label,
+                  color: SkyHighlight.fill,
+                  enabled: Theme.of(context).brightness == Brightness.light,
+                  style: SkyTypography.sans(
+                    fontSize: 12,
+                    height: SkyTypography.bodyHeight,
+                    color: active ? Colors.white : sky.ink,
+                  ),
+                )
+              : Text(
+                  label,
+                  style: SkyTypography.sans(
+                    fontSize: 12,
+                    height: SkyTypography.bodyHeight,
+                    color: active ? Colors.white : sky.ink,
+                  ),
+                ),
         ),
       ),
     );
