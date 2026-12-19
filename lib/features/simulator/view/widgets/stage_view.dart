@@ -267,7 +267,6 @@ class _StageViewState extends State<StageView>
                           ),
                         ),
                       ),
-                      _logo(uiFade),
                       _azimuthDot(sky, dotX, dotY, uiFade),
                       // The drawing answers a double tap with the two-axis
                       // show. It sits over the artwork but under the two drawn
@@ -285,52 +284,6 @@ class _StageViewState extends State<StageView>
                   ),
                 ),
               ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _logo(double opacity) {
-    return Positioned(
-      left: 1012,
-      top: 233,
-      child: Opacity(
-        opacity: opacity,
-        alwaysIncludeSemantics: true,
-        child: Container(
-          width: 62,
-          height: 22,
-          alignment: Alignment.centerLeft,
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: <Color>[
-                Color(0xFFF7F7F7),
-                Color(0xFFF5F5F5),
-                Color(0xFFEBEBEB),
-                Color(0xFFE2E2E2),
-              ],
-              stops: <double>[0, 0.62, 0.85, 1],
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.only(left: 3),
-            child: Text.rich(
-              TextSpan(
-                children: <InlineSpan>[
-                  TextSpan(
-                    text: SkyStrings.stageLogoLight,
-                    style: const TextStyle(color: Color(0xFF8C8C8C)),
-                  ),
-                  TextSpan(
-                    text: SkyStrings.stageLogoDark,
-                    style: const TextStyle(color: Color(0xFF111111)),
-                  ),
-                ],
-              ),
-              style: SkyTypography.hand(fontSize: 23, height: 1),
-              maxLines: 1,
             ),
           ),
         ),

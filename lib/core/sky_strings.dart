@@ -42,10 +42,6 @@ abstract final class SkyStrings {
   static const String clock600 = '×600';
   static const String belowHorizonShort = 'down';
   static const String goOn = 'GO ON';
-  // The label the sketch has on its phone screen, in its two weights. It is
-  // part of the client's drawing, so it stays exactly as drawn.
-  static const String stageLogoLight = 'SKY';
-  static const String stageLogoDark = 'KID.';
   static const String readoutAzimuth = 'AZIMUTH';
   static const String readoutAltitude = 'ALTITUDE';
   static const String readoutTarget = 'TARGET';
